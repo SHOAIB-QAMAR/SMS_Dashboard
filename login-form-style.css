@@ -1,0 +1,295 @@
+/* Google Font Link */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+
+:root {
+  --mainColor: #64bcf4;
+  --hoverColor: #5bacdf;
+  --backgroundColor: #f1f8fc;
+  --darkOne: #312f3a;
+  --darkTwo: #45424b;
+  --lightOne: #919191;
+  --lightTwo: #aaa;
+}
+
+/* Dark mode detection (if we want it automated) or manual override */
+@media (prefers-color-scheme: dark) {
+  /* You can add manual dark mode here or rely on parent classes */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--backgroundColor);
+  padding: 30px;
+}
+
+.login-brand {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  z-index: 200;
+}
+
+.login-brand .logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.login-brand .logo img {
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+}
+
+.login-brand .logo h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--darkOne);
+  margin: 0;
+}
+
+.container {
+  position: relative;
+  max-width: 800px;
+  width: 100%;
+  background: #fff;
+  padding: 60px 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+  perspective: 2700px;
+  overflow: hidden;
+}
+
+.container .cover {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: 50%;
+  z-index: 98;
+  transition: all 1s ease;
+  transform-origin: left;
+  transform-style: preserve-3d;
+}
+
+.container #flip:checked~.cover {
+  transform: rotateY(-180deg);
+}
+
+.container .cover .front,
+.container .cover .back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}
+
+.cover .back {
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+}
+
+.container .cover::before {
+  content: '';
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(135deg, rgba(100, 188, 244, 0.8), rgba(22, 41, 56, 0.9));
+  z-index: 12;
+}
+
+.container .cover img {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  z-index: 10;
+}
+
+.container .cover .text {
+  position: absolute;
+  z-index: 130;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 40px;
+}
+
+.cover .text .text-1,
+.cover .text .text-2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.cover .text .text-2 {
+  font-size: 16px;
+  font-weight: 400;
+  margin-top: 15px;
+  opacity: 0.9;
+}
+
+.container .forms {
+  height: 100%;
+  width: 100%;
+  background: #fff;
+}
+
+.container .form-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form-content .login-form {
+  width: calc(100% / 2 - 40px);
+}
+
+.forms .form-content .title {
+  position: relative;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--darkOne);
+  margin-bottom: 1.5rem;
+}
+
+.forms .form-content .title:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  height: 4px;
+  width: 40px;
+  background: var(--mainColor);
+  border-radius: 2px;
+}
+
+.forms .form-content .input-box {
+  display: flex;
+  align-items: center;
+  height: 55px;
+  width: 100%;
+  margin: 20px 0;
+  position: relative;
+}
+
+.form-content .input-box input {
+  height: 100%;
+  width: 100%;
+  outline: none;
+  border: 2px solid #eee;
+  padding: 0 45px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  background: #fdfdfd;
+}
+
+.form-content .input-box input:focus {
+  border-color: var(--mainColor);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(100, 188, 244, 0.1);
+}
+
+.form-content .input-box i {
+  position: absolute;
+  left: 20px;
+  color: var(--lightOne);
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.form-content .input-box input:focus+i,
+.form-content .input-box i.active {
+  color: var(--mainColor);
+}
+
+.forms .form-content .text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--lightOne);
+  margin-top: 10px;
+}
+
+.forms .form-content .text a {
+  color: var(--mainColor);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.forms .form-content .text a:hover {
+  color: var(--hoverColor);
+  text-decoration: underline;
+}
+
+.forms .form-content .button {
+  color: #fff;
+  margin-top: 30px;
+}
+
+.forms .form-content .button button {
+  color: #fff;
+  background: var(--mainColor);
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 12px;
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 15px rgba(100, 188, 244, 0.2);
+}
+
+.forms .form-content .button button:hover {
+  background: var(--hoverColor);
+  transform: translateY(-2px);
+  box-shadow: 0 15px 25px rgba(100, 188, 244, 0.3);
+}
+
+.forms .form-content .button button:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 850px) {
+  .container .cover {
+    display: none;
+  }
+
+  .form-content .login-form {
+    width: 100%;
+  }
+
+  .container {
+    padding: 60px 30px;
+  }
+}
+
+#togglePassword {
+  left: auto !important;
+  right: 20px !important;
+  cursor: pointer;
+}
